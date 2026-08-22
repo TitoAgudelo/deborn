@@ -1,90 +1,31 @@
-import React from "react";
-import ImageSlider from "@/components/ImageSlider/ImageSlider";
+"use client";
 
-interface ProjectProps {
-  params: {
-    id: string;
-  };
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
+
+type Project = { id: string; name: string; location: string; client: string; type: string; year: string; category: string; construction: string; services: string; summary: string; challenge: string; solution: string; result: string; hero: string; gallery: string[]; before?: string; after?: string };
+const projects: Project[] = [
+  { id: "1", name: "Harbor Drive Wellness Park", location: "Prince William County, Virginia", client: "Prince William County", type: "Parks & Recreation · Site Development", year: "Project archive", category: "Municipal Recreation", construction: "Public site improvement", services: "Site development, utilities, concrete, paving, playground & amenities", summary: "A former commuter lot was transformed into an inclusive park for recreation, fitness and neighborhood connection.", challenge: "Create a flexible, accessible community asset on a constrained former parking site while coordinating the complete civil scope required for a public park.", solution: "DeBorn delivered site development and the infrastructure beneath the experience—utilities, drainage, paving, concrete, trails, landscape enhancements and park amenities.", result: "A welcoming civic destination with fitness areas, playgrounds, trails and space for neighbors to gather, move and spend time together.", hero: "/assets/images/HarborDriveWellnessPark/HarborDriveWellnessPark.jpg", before: "/assets/images/HarborDriveWellnessPark/HarborDrive.jpg", after: "/assets/images/HarborDriveWellnessPark/HarborDrive5.jpg", gallery: ["/assets/images/HarborDriveWellnessPark/FitnessArea.jpg", "/assets/images/HarborDriveWellnessPark/HarborDrive.jpg", "/assets/images/HarborDriveWellnessPark/HarborDrive2.jpg", "/assets/images/HarborDriveWellnessPark/HarborDrive3.jpg", "/assets/images/HarborDriveWellnessPark/HarborDrive4.jpg", "/assets/images/HarborDriveWellnessPark/HarborDrive5.jpg", "/assets/images/HarborDriveWellnessPark/HarborDriveWellnessPark.jpg", "/assets/images/HarborDriveWellnessPark/PlayEquipment.jpg"] },
+  { id: "2", name: "NVCC Manassas Battleview", location: "Manassas, Virginia", client: "Northern Virginia Community College", type: "Campus Infrastructure · Stormwater", year: "Project archive", category: "Education Infrastructure", construction: "Occupied campus improvement", services: "Stormwater, bioretention, concrete, paving, pedestrian access", summary: "A multi-system site improvement package delivered safely while the college campus remained active.", challenge: "Install new civil infrastructure and pedestrian improvements in a working campus environment without disrupting daily students and faculty.", solution: "DeBorn phased stormwater improvements, paved surfaces, concrete access, bridge work and landscaped bioretention with deliberate site control and coordination.", result: "A more resilient campus site with upgraded drainage, accessible circulation and improved daily experience for students, faculty and visitors.", hero: "/assets/images/NVCCManassasBattleview/Bridge 2.jpg", gallery: ["/assets/images/NVCCManassasBattleview/battleview Bldg Bridge.jpg", "/assets/images/NVCCManassasBattleview/Battleview Building -Biorention.jpg", "/assets/images/NVCCManassasBattleview/Battleview Building Bioretention Area.jpg", "/assets/images/NVCCManassasBattleview/Battleview Building Concrete.jpg", "/assets/images/NVCCManassasBattleview/Battleview Building in progress.jpg", "/assets/images/NVCCManassasBattleview/Bridge 2.jpg", "/assets/images/NVCCManassasBattleview/Concrete Storm Flume- battleview.jpg", "/assets/images/NVCCManassasBattleview/Paving.jpg", "/assets/images/NVCCManassasBattleview/Steps 2 and Railings Battleview Bldg.jpg", "/assets/images/NVCCManassasBattleview/Steps 3 and Railings Battleview Bldg.jpg", "/assets/images/NVCCManassasBattleview/Steps battleview.jpg", "/assets/images/NVCCManassasBattleview/Walkway and new paved parking lot- Battleview.jpg"] },
+  { id: "3", name: "Eugene Simpson Stadium Park", location: "Alexandria, Virginia", client: "City of Alexandria", type: "Parks & Recreation · Municipal", year: "Project archive", category: "Municipal Recreation", construction: "Public park improvement", services: "Playground, drainage, pervious paving, concrete & site amenities", summary: "A connected playground and recreation environment where resilient site infrastructure supports a more inviting community space.", challenge: "Bring new play, drainage and circulation improvements together in a highly visible neighborhood park adjacent to community recreation uses.", solution: "DeBorn constructed the storm drainage, walkways, pervious paving, landscape elements and custom site features that support the new play environment.", result: "A distinctive park experience that connects play, gardens and ball fields while managing the drainage and accessibility needs beneath it.", hero: "/assets/images/SimpsonParkPlayground/Simpson Park.jpg", before: "/assets/images/SimpsonParkPlayground/Simpson Park in progress.jpg", after: "/assets/images/SimpsonParkPlayground/Eugene Simpson Park Playground.jpg", gallery: ["/assets/images/SimpsonParkPlayground/Play Equipment.jpg", "/assets/images/SimpsonParkPlayground/Eugene Simpson Park Playground.jpg", "/assets/images/SimpsonParkPlayground/Simpson Park 1.jpg", "/assets/images/SimpsonParkPlayground/Simpson Park 2.jpg", "/assets/images/SimpsonParkPlayground/Simpson Park in progress 2.jpg", "/assets/images/SimpsonParkPlayground/Simpson Park in progress.jpg", "/assets/images/SimpsonParkPlayground/Simpson Park.jpg"] },
+];
+
+export default function ProjectPage({ params }: { params: { id: string } }) {
+  const project = projects.find((item) => item.id === params.id) ?? projects[0];
+  const [lightbox, setLightbox] = useState<number | null>(null);
+  const [comparison, setComparison] = useState(50);
+  useEffect(() => { const close = (event: KeyboardEvent) => { if (event.key === "Escape") setLightbox(null); if (lightbox !== null && event.key === "ArrowRight") setLightbox((lightbox + 1) % project.gallery.length); if (lightbox !== null && event.key === "ArrowLeft") setLightbox((lightbox - 1 + project.gallery.length) % project.gallery.length); }; window.addEventListener("keydown", close); return () => window.removeEventListener("keydown", close); }, [lightbox, project.gallery.length]);
+  const related = projects.filter((item) => item.id !== project.id);
+  return <div className="bg-[#f4f2ed] text-[#17221f]">
+    <section className="relative flex min-h-[760px] items-end overflow-hidden bg-[#111a18] pt-20"><Image src={project.hero} alt={project.name} fill priority className="object-cover opacity-75" sizes="100vw" /><div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,14,12,.9),rgba(8,14,12,.44),rgba(8,14,12,.16))]" /><div className="relative mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8 lg:px-12 lg:pb-24"><Link href="/projects" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-[#d9a441] transition hover:text-white"><ArrowLeft size={15} /> All projects</Link><p className="mt-8 text-xs font-bold uppercase tracking-[.19em] text-[#d9a441]">{project.type}</p><h1 className="display-heading mt-5 max-w-4xl text-5xl uppercase leading-[.9] tracking-[-.04em] text-white sm:text-7xl lg:text-8xl">{project.name}</h1><p className="mt-5 flex items-center gap-2 text-sm font-semibold text-white/75"><MapPin size={16} className="text-[#d9a441]" />{project.location}</p><p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">{project.summary}</p></div></section>
+    <section className="border-b border-[#d4d0c7] bg-[#e7e4dc]"><div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-[#d4d0c7] px-5 sm:px-8 md:grid-cols-5 md:divide-y-0 lg:px-12">{[["Client", project.client], ["Location", project.location], ["Services", project.services], ["Category", project.category], ["Construction", project.construction]].map(([label, value]) => <div key={label} className="p-5 md:p-7 md:first:pl-0"><p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#68716c]">{label}</p><p className="mt-2 text-sm font-semibold leading-snug text-[#153b33]">{value}</p></div>)}</div></section>
+    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-32"><div className="grid gap-10 lg:grid-cols-[.75fr_1.25fr]"><div><p className="eyebrow">Project story</p><h2 className="section-title mt-5">The work behind the experience.</h2></div><div className="space-y-10">{[["The Challenge", project.challenge], ["Our Solution", project.solution], ["The Result", project.result]].map(([title, copy], index) => <article key={title} className="grid gap-5 border-b border-[#d6d2ca] pb-9 sm:grid-cols-[150px_1fr]"><p className="text-xs font-bold uppercase tracking-[.15em] text-[#b67d1e]">0{index + 1} · {title}</p><p className="max-w-2xl text-lg leading-relaxed text-[#4f5b55]">{copy}</p></article>)}</div></div></section>
+    <section className="bg-[#111a18] py-16 text-white sm:py-20"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"><div className="flex flex-col justify-between gap-4 md:flex-row md:items-end"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#d9a441]">Full project gallery</p><h2 className="mt-5 text-4xl font-bold uppercase leading-[.94] tracking-[-.04em] sm:text-5xl">Every phase. Every detail.</h2></div><p className="max-w-sm text-sm leading-relaxed text-white/65">{project.gallery.length} photos documenting the completed community improvement and the work behind it.</p></div><div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{project.gallery.map((image, index) => <button key={image} onClick={() => setLightbox(index)} aria-label={`View image ${index + 1} of ${project.name} full size`} className={`group relative min-h-[280px] w-full overflow-hidden text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d9a441] ${index % 5 === 0 ? "md:col-span-2 md:min-h-[510px]" : index % 3 === 0 ? "md:min-h-[420px]" : "md:min-h-[300px]"}`}><Image src={image} alt={`${project.name} photo ${index + 1}`} fill className="object-contain bg-[#0b110f] transition duration-700 group-hover:scale-[1.03]" sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" /><span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-5 pb-5 pt-14 text-xs font-bold uppercase tracking-[.13em] text-white opacity-100 md:opacity-0 md:transition md:group-hover:opacity-100">View full image · {String(index + 1).padStart(2, "0")}</span></button>)}</div></div></section>
+    {project.before && project.after && <section className="bg-[#e7e4dc] py-20"><div className="mx-auto max-w-5xl px-5 sm:px-8"><div className="text-center"><p className="eyebrow">Transformation</p><h2 className="section-title mt-5">Before and after.</h2><p className="mx-auto mt-4 max-w-xl leading-relaxed text-[#5d6863]">Drag the control to compare project progress with the completed community space.</p></div><div className="relative mt-10 aspect-[16/10] overflow-hidden bg-[#153b33]"><Image src={project.before} alt={`${project.name} during construction`} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 80vw" /><div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${comparison}%` }}><Image src={project.after} alt={`${project.name} completed`} fill className="max-w-none object-cover" sizes="(max-width: 1024px) 100vw, 80vw" /></div><div className="absolute inset-y-0 w-0.5 bg-white" style={{ left: `${comparison}%` }}><span className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#d9a441] text-xs font-bold text-[#153b33]">↔</span></div><input aria-label="Before and after comparison" type="range" min="0" max="100" value={comparison} onChange={(event) => setComparison(Number(event.target.value))} className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0" /><span className="absolute bottom-4 left-4 bg-[#111a18]/80 px-3 py-2 text-[10px] font-bold uppercase tracking-[.12em] text-white">Completed</span><span className="absolute bottom-4 right-4 bg-[#111a18]/80 px-3 py-2 text-[10px] font-bold uppercase tracking-[.12em] text-white">In progress</span></div></div></section>}
+    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-28"><div className="flex items-end justify-between gap-5"><div><p className="eyebrow">Continue exploring</p><h2 className="section-title mt-5">Related projects.</h2></div><Link href="/projects" className="hidden items-center gap-2 text-xs font-bold uppercase tracking-[.13em] text-[#153b33] sm:inline-flex">All projects <ArrowRight size={15} /></Link></div><div className="mt-10 grid gap-5 md:grid-cols-3">{[...related, ...projects].slice(0, 3).map((item, index) => <Link href={`/projects/${item.id}`} key={`${item.id}-${index}`} className="group relative min-h-[320px] overflow-hidden"><Image src={item.hero} alt={item.name} fill className="object-cover transition duration-700 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 33vw" /><div className="absolute inset-0 bg-gradient-to-t from-[#111a18]/90 to-transparent" /><div className="absolute inset-x-0 bottom-0 p-6"><p className="text-xs font-bold uppercase tracking-[.13em] text-[#d9a441]">{item.type}</p><h3 className="mt-3 text-2xl font-bold uppercase leading-tight tracking-[-.03em] text-white">{item.name}</h3></div></Link>)}</div></section>
+    <section className="bg-[#111a18] py-20 text-white lg:py-28"><div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-12"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#d9a441]">Similar scope</p><h2 className="mt-5 text-4xl font-bold uppercase leading-[.94] tracking-[-.04em] sm:text-5xl">Interested in a similar project?</h2></div><div className="flex flex-col gap-3 sm:flex-row"><Link href="/contact" className="inline-flex items-center justify-center gap-2 bg-[#d9a441] px-6 py-4 text-sm font-bold uppercase tracking-[.12em] text-[#111a18] hover:bg-white">Request a bid <ArrowRight size={16} /></Link><Link href="/contact" className="inline-flex items-center justify-center border border-white/30 px-6 py-4 text-sm font-bold uppercase tracking-[.12em] hover:border-white">Contact us</Link></div></div></section>
+    {lightbox !== null && <div role="dialog" aria-modal="true" aria-label={`${project.name} image gallery`} className="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 p-4"><button onClick={() => setLightbox(null)} aria-label="Close gallery" className="absolute right-5 top-5 rounded p-3 text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#d9a441]"><X size={27} /></button><button onClick={() => setLightbox((lightbox - 1 + project.gallery.length) % project.gallery.length)} aria-label="Previous image" className="absolute left-3 top-1/2 -translate-y-1/2 rounded p-3 text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#d9a441] sm:left-7"><ChevronLeft size={32} /></button><div className="relative h-[75vh] w-full max-w-6xl"><Image src={project.gallery[lightbox]} alt={`${project.name} full size photo ${lightbox + 1}`} fill className="object-contain" sizes="100vw" priority /></div><button onClick={() => setLightbox((lightbox + 1) % project.gallery.length)} aria-label="Next image" className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-3 text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#d9a441] sm:right-7"><ChevronRight size={32} /></button><p className="absolute bottom-6 text-xs font-bold uppercase tracking-[.16em] text-white/70">{lightbox + 1} / {project.gallery.length}</p></div>}
+  </div>;
 }
-
-const ProjectsPageDetail: React.FC<ProjectProps> = ({ params }) => {
-  const projects = [
-    {
-      id: "1",
-      firstImage: false,
-      name: "Harbor Drive Wellness Park",
-      description:
-        "This beautiful Prince William County park has a colorful playground, two adult fitness areas, a walking and bike trail and lawn and landscape enhancements. It has become a central area for neighbors to enjoy what was once an old abandoned commuter lot. This park playground is a forerunner in inclusive play and fitness equipment. It features a central lawn area where people meet to play ball, have yoga classes, picnic and enjoy other activities.The park even has a bicycle repair station to encourage fitness.",
-      imageProject: "/assets/images/HarborDriveWellnessPark/HarborDrive5.jpg",
-      gallery: [
-        "/assets/images/HarborDriveWellnessPark/FitnessArea.jpg",
-        "/assets/images/HarborDriveWellnessPark/HarborDrive.jpg",
-        "/assets/images/HarborDriveWellnessPark/HarborDrive2.jpg",
-        "/assets/images/HarborDriveWellnessPark/HarborDrive3.jpg",
-        "/assets/images/HarborDriveWellnessPark/HarborDrive4.jpg",
-        "/assets/images/HarborDriveWellnessPark/HarborDrive5.jpg",
-        "/assets/images/HarborDriveWellnessPark/HarborDriveWellnessPark.jpg",
-      ],
-    },
-    {
-      id: "2",
-      firstImage: true,
-      name: "NVCC Manassas Battleview",
-      description:
-        "Site upgrades included stormwater improvements with pipe, structures, trench drains and a landscaped bioretention area, new asphalt parking lot with signage and marking, concrete sidewalks, concrete pedestrian bridge with electric ice melt system, concrete steps, hand railings and concrete islands with landscaping. All work was efficiently and safely performed while students and faculty were in school session using the building.",
-      imageProject:
-        "/assets/images/NVCCManassasBattleview/Battleview Building Bioretention Area.jpg",
-      gallery: [
-        "/assets/images/NVCCManassasBattleview/battleview Bldg Bridge.jpg",
-        "/assets/images/NVCCManassasBattleview/Battleview Building -Biorention.jpg",
-        "/assets/images/NVCCManassasBattleview/Battleview Building Bioretention Area.jpg",
-        "/assets/images/NVCCManassasBattleview/Battleview Building Concrete.jpg",
-        "/assets/images/NVCCManassasBattleview/Battleview Building in progress.jpg",
-        "/assets/images/NVCCManassasBattleview/Bridge 2.jpg",
-        "/assets/images/NVCCManassasBattleview/Concrete Storm Flume- battleview.jpg",
-        "/assets/images/NVCCManassasBattleview/Paving.jpg",
-        "/assets/images/NVCCManassasBattleview/Steps 2 and Railings Battleview Bldg.jpg",
-        "/assets/images/NVCCManassasBattleview/Steps 3 and Railings Battleview Bldg.jpg",
-        "/assets/images/NVCCManassasBattleview/Steps battleview.jpg",
-        "/assets/images/NVCCManassasBattleview/Walkway and new paved parking lot- Battleview.jpg",
-      ],
-    },
-    {
-      id: "3",
-      firstImage: false,
-      name: "Simpson Park Playground",
-      description:
-        "Simpson Park playground in the Alexandria Del Ray neighborhood features natural wood parkour play equipment and unique play structures created by artists May and Watkins, walkways that connect to gardens and stadium ball fields, new extensive storm drainage system under concrete pervious pavers and in the playground area. The front gate into the playground is colorful and connects to concrete columns and seat walls.",
-      imageProject: "/assets/images/SimpsonParkPlayground/Play Equipment.jpg",
-      gallery: [
-        "/assets/images/SimpsonParkPlayground/Play Equipment.jpg",
-        "/assets/images/SimpsonParkPlayground/Eugene Simpson Park Playground.jpg",
-        "/assets/images/SimpsonParkPlayground/Simpson Park 1.jpg",
-        "/assets/images/SimpsonParkPlayground/Simpson Park 2.jpg",
-        "/assets/images/SimpsonParkPlayground/Simpson Park in progress 2.jpg",
-        "/assets/images/SimpsonParkPlayground/Simpson Park in progress.jpg",
-        "/assets/images/SimpsonParkPlayground/Simpson Park.jpg",
-      ],
-    },
-  ];
-
-  const currentProject = projects.find((project) => project.id === params.id);
-
-  return (
-    <section>
-      {currentProject?.gallery && (
-        <ImageSlider gallery={currentProject?.gallery} />
-      )}
-      <div className="container mx-auto flex flex-col my-10 pb-10">
-        <h2 className="text-[40px] md:text-[60px] leading-[50px] md:leading-[80px] text-[#284B63] font-inter font-bold mb-6">
-          {currentProject?.name}
-        </h2>
-        <p className="font-inter text-xl text-light-text">
-          {currentProject?.description}
-        </p>
-      </div>
-    </section>
-  );
-};
-
-export default ProjectsPageDetail;
