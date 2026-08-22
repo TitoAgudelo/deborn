@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
+import Image from "next/image";
 import "./Slider.css"; // For smooth scrolling
 
 interface SliderProps {
@@ -8,9 +9,9 @@ interface SliderProps {
 const Slider: React.FC<SliderProps> = ({ slides }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
     setCurrentSlide((prevSlide) => (prevSlide + 1) % slides.length);
-  };
+  }, [slides.length]);
 
   const prevSlide = () => {
     setCurrentSlide((prevSlide) =>
@@ -21,7 +22,7 @@ const Slider: React.FC<SliderProps> = ({ slides }) => {
   useEffect(() => {
     const interval = setInterval(nextSlide, 2000);
     return () => clearInterval(interval);
-  }, []);
+  }, [nextSlide]);
 
   return (
     <div className="relative overflow-hidden w-full max-w-4xl mx-auto">
@@ -32,13 +33,14 @@ const Slider: React.FC<SliderProps> = ({ slides }) => {
         {slides.map((slide, index) => (
           <div
             key={index}
-            className="w-full flex-shrink-0 flex justify-center items-center"
+            className="w-full flex-shrink-0 flex justify-center items-center relative"
             style={{ height: "400px" }}
           >
-            <img
+            <Image
               src={slide}
               alt={`Slide ${index}`}
-              className="w-full h-full object-cover"
+              fill
+              className="object-cover"
             />
           </div>
         ))}
