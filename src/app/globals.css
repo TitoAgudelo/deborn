@@ -2,26 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: #f4f2ed; color: #17221f; }
+  ::selection { background: #d9a441; color: #153b33; }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-} */
-/* 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-} */
+@layer components {
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[.2em] text-[#65716b]; }
+  .section-title { @apply font-sans text-4xl font-bold uppercase leading-[.94] tracking-[-.035em] text-[#153b33] sm:text-5xl lg:text-6xl; }
+  .link-arrow { @apply inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[.12em] text-[#153b33] transition hover:text-[#b67d1e]; }
+  .site-nav-link { @apply relative inline-flex cursor-pointer items-center text-xs font-bold uppercase tracking-[.13em] text-white/70 transition duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d9a441] after:absolute after:bottom-[-8px] after:left-0 after:h-px after:w-0 after:bg-[#d9a441] after:transition-all after:duration-200 hover:after:w-full; }
+  .site-nav-link-active { @apply text-white after:w-full; }
+  .site-nav-link-active::before { content: ""; @apply absolute -left-2 h-1 w-1 rounded-full bg-[#d9a441]; }
+}
+
+/* Prisma is an editorial accent, reserved for the homepage hero and stat strip. */
+.font-prisma { font-family: Inter, ui-sans-serif, system-ui, sans-serif !important; }
+.display-heading { font-family: var(--font-prisma) !important; }
+main > div > section:first-child h1.font-prisma,
+main > div > section:nth-child(2) p.font-prisma { font-family: var(--font-prisma) !important; }

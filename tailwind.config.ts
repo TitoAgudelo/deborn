@@ -30,9 +30,10 @@ const config: Config = {
         "gradient-mask": "linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5))",
       },
       fontFamily: {
-        inter: ["var(--font-inter)"],
-        dmSans: ["var(--font-dm-sans)"],
-        playfair: ["var(--font-playfair-display)"],
+        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        inter: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        dmSans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        playfair: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
         prisma: ["var(--font-prisma)"],
       },
       colors: {

@@ -1,116 +1,16 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { IoMdMenu, IoMdClose } from "react-icons/io";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 
-interface HeaderProps {
-  darkMode: boolean;
-  toggleDarkMode: () => void;
+const nav = [["Home", "/"], ["Services", "/services"], ["Projects", "/projects"], ["About", "/about-us"], ["Contact", "/contact"]] as const;
+const isActive = (pathname: string, href: string) => href === "/" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+
+export default function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  return <header className="fixed inset-x-0 top-0 z-50 border-b border-white/15 bg-[#111a18]/95 text-white backdrop-blur"><div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12"><Link href="/" aria-label="DeBorn Construction home" className="block w-36 sm:w-44"><Image src="/assets/images/logo-horizontal.svg" alt="DeBorn Construction" width={350} height={60} priority className="h-auto w-full brightness-0 invert" /></Link><nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex">{nav.map(([label, href]) => { const active = isActive(pathname, href); return <Link key={href} href={href} aria-current={active ? "page" : undefined} className={`site-nav-link ${active ? "site-nav-link-active" : ""}`}>{label}</Link>; })}<Link href="/contact" className="ml-2 bg-[#d9a441] px-5 py-3 text-xs font-bold uppercase tracking-[.13em] text-[#111a18] transition duration-200 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9a441]">Bid / inquiry</Link></nav><button onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-navigation" aria-label="Toggle navigation" className="rounded p-2 text-[#d9a441] transition duration-200 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9a441] lg:hidden">{open ? <X size={25} /> : <Menu size={25} />}</button></div>{open && <nav id="mobile-navigation" aria-label="Mobile navigation" className="border-t border-white/15 bg-[#111a18] px-5 pb-6 pt-3 lg:hidden">{nav.map(([label, href]) => { const active = isActive(pathname, href); return <Link onClick={() => setOpen(false)} key={href} href={href} aria-current={active ? "page" : undefined} className={`site-nav-link block border-b border-white/10 py-4 text-sm ${active ? "site-nav-link-active" : ""}`}>{label}</Link>; })}<Link onClick={() => setOpen(false)} href="/contact" className="mt-5 block bg-[#d9a441] px-5 py-3 text-center text-xs font-bold uppercase tracking-[.13em] text-[#111a18] transition duration-200 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9a441]">Bid / inquiry</Link></nav>}</header>;
 }
-
-const Header: React.FC<HeaderProps> = ({ darkMode, toggleDarkMode }) => {
-  const history = useRouter();
-  const headerRef = useRef(null);
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false); // State for mobile menu
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 0) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const handleContact = () => history.push("/contact");
-
-  return (
-    <header
-      className={`bg-[#16425b] text-white py-4 fixed w-full top-0 z-20 shadow-md px-4 md:px-0 ${
-        scrolled ? "scrolled" : ""
-      }`}
-      ref={headerRef}
-    >
-      <div className="container mx-auto flex justify-between items-center">
-        <Link href="/">
-          <div>
-            <Image
-              src="/assets/images/logo-horizontal.svg"
-              alt="logo"
-              width="350"
-              height="60"
-              className="w-[200px] md:w-[350px]"
-            />
-          </div>
-        </Link>
-
-        <div className="hidden lg:flex items-center gap-10">
-          <nav className="menu">
-            <ul className="flex items-center gap-10">
-              <li className="text-white text-base font-bold hover:font-black font-prisma w-20 text-center uppercase">
-                <Link href="/about-us">About Us</Link>
-              </li>
-              <li className="text-white text-base font-bold hover:font-black font-prisma w-20 text-center uppercase">
-                <Link href="/projects">Projects</Link>
-              </li>
-              <li className="text-white text-base font-bold hover:font-black font-prisma w-20 text-center uppercase">
-                <Link href="/services">Services</Link>
-              </li>
-            </ul>
-          </nav>
-          <button
-            className="rounded-full px-6 py-3 border border-white text-white font-dmSans font-semibold hover:bg-light-text hover:text-white"
-            onClick={handleContact}
-          >
-            Get in touch
-          </button>
-        </div>
-
-        <div className="lg:hidden">
-          <button
-            className="text-white text-3xl"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            {menuOpen ? <IoMdClose /> : <IoMdMenu />}
-          </button>
-        </div>
-      </div>
-
-      {menuOpen && (
-        <nav className="lg:hidden">
-          <ul className="flex flex-col items-center bg-[#16425b] py-4">
-            <li className="text-white text-base font-bold hover:font-black font-prisma w-full text-center py-2 uppercase">
-              <Link href="/about-us">About Us</Link>
-            </li>
-            <li className="text-white text-base font-bold hover:font-black font-prisma w-full text-center py-2 uppercase">
-              <Link href="/projects">Projects</Link>
-            </li>
-            <li className="text-white text-base font-bold hover:font-black font-prisma w-full text-center py-2 uppercase">
-              <Link href="/services">Services</Link>
-            </li>
-            <li className="text-white text-base font-bold hover:font-black font-prisma w-full text-center py-2 uppercase">
-              <button
-                className="w-full py-2"
-                onClick={() => {
-                  setMenuOpen(false);
-                  handleContact();
-                }}
-              >
-                Get in touch
-              </button>
-            </li>
-          </ul>
-        </nav>
-      )}
-    </header>
-  );
-};
-
-export default Header;

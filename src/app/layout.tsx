@@ -1,47 +1,17 @@
-"use client";
-import { useState } from "react";
-// import type { Metadata } from "next";
-import { Inter, DM_Sans, Playfair_Display } from "next/font/google";
+import type { Metadata } from "next";
 import localFont from "next/font/local";
-
-const prisma = localFont({
-  src: "../../public/assets/fonts/Prisma.ttf",
-  variable: "--font-prisma",
-});
-
 import "./globals.css";
-
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
-const PlayfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair-display",
-});
+const prisma = localFont({ src: "../../public/assets/fonts/Prisma.ttf", variable: "--font-prisma" });
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const [darkMode, setDarkMode] = useState<boolean>(false);
+export const metadata: Metadata = {
+  title: { default: "DeBorn Construction | Heavy Civil Contractor", template: "%s | DeBorn Construction" },
+  description: "Class A heavy civil contractor delivering site development, utilities, stormwater and public infrastructure across Virginia, Maryland and Washington, DC.",
+  keywords: ["heavy civil contractor", "Virginia infrastructure", "site development", "utility construction", "municipal construction"],
+};
 
-  return (
-    <html lang="en">
-      <body
-        className={`${inter.variable} ${dmSans.variable} ${
-          PlayfairDisplay.variable
-        } ${prisma.variable} font-sans bg-white ${darkMode ? "dark" : ""}`}
-      >
-        <Header
-          darkMode={darkMode}
-          toggleDarkMode={() => setDarkMode(!darkMode)}
-        />
-        <main className="flex flex-col min-h-screen">{children}</main>
-        <Footer />
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body className={`${prisma.variable} font-sans`}><Header /><main className="flex min-h-screen flex-col">{children}</main><Footer /></body></html>;
 }

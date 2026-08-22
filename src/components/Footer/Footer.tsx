@@ -1,82 +1,25 @@
-import React from "react";
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { FaMapLocationDot } from "react-icons/fa6";
-import { FaPhoneAlt } from "react-icons/fa";
-import { MdEmail } from "react-icons/md";
+import { usePathname } from "next/navigation";
+import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
 
-const Footer: React.FC = () => {
-  return (
-    <footer className="bg-dark-bg text-white py-24">
-      <div className="container mx-auto">
-        <div className="flex flex-col items-center md:items-start">
-          <div className="hidden md:flex md:flex-row justify-between items-start w-full">
-            <div className="rounded-md flex flex-col">
-              <Image
-                src="/assets/images/logo-dark.png"
-                alt="logo"
-                width="200"
-                height="45"
-              />
-            </div>
-            <div>
-              <p className="font-dmSans text-lg text-dark-text font-medium text-right">
-                General Contractor
-              </p>
-              <p className="font-dmSans text-sm text-dark-text">
-                Commercial Site Development & Utility Construction.
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-col md:flex-row gap-4 justify-between my-20 w-full text-center md:text-auto">
-            <div className="flex flex-col gap-6">
-              <div className="">
-                <Link href="/">Home</Link>
-              </div>
-              <div className="">
-                <Link href="/about-us">About Us</Link>
-              </div>
-              <div className="">
-                <Link href="/projects">Projects</Link>
-              </div>
-            </div>
-            <div className="flex flex-col gap-6">
-              <div className="">
-                <Link href="/services">Services</Link>
-              </div>
-              <div className="">
-                <Link href="/contact">Contact Us</Link>
-              </div>
-            </div>
-            <div className="flex flex-col gap-6" />
-            <div className="flex flex-col gap-6 items-center md:items-end">
-              <div className="flex flex-row gap-4 items-center">
-                <FaMapLocationDot color="white" />
-                <p className="text-white font-dmSans text-sm">
-                  3743 WERTZ DR, WOODBRIDGE VA 22193
-                </p>
-              </div>
-              <div className="flex flex-row gap-4 items-center">
-                <MdEmail color="white" />
-                <p className="text-white font-dmSans text-sm">
-                  deborah@debornconstruction.com
-                </p>
-              </div>
-              <div className="flex flex-row gap-4 items-center">
-                <FaPhoneAlt color="white" />
-                <p className="text-white font-dmSans text-sm">
-                  +1-703-298-7642
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="flex items-center justify-center w-full mt-4">
-            <p className="text-sm">© Copyright 2023 DeBorn Construction Inc.</p>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-};
+const serviceLinks = ["Site Development", "Utilities & Stormwater", "Roadway & Concrete", "Erosion Control", "Parks & Civic Spaces"];
+const companyLinks = [["Home", "/"], ["About DeBorn", "/about-us"], ["Project Portfolio", "/projects"], ["Capabilities", "/services"], ["Contact", "/contact"]] as const;
+const trust = ["Class A Contractor", "Bonded & Insured", "Municipal Experience", "Safety Focused"];
+const isActive = (pathname: string, href: string) => href === "/" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
-export default Footer;
+function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+  const pathname = usePathname();
+  const active = isActive(pathname, href);
+  return <Link href={href} aria-current={active ? "page" : undefined} className={`site-nav-link text-sm ${active ? "site-nav-link-active" : ""}`}>{children}</Link>;
+}
+
+export default function Footer() {
+  return <footer className="overflow-hidden bg-[#111a18] text-white">
+    <section className="relative border-y border-white/15 bg-[#153b33]"><Image src="/assets/images/GeneralPhotos/municipal-street.jpg" alt="Municipal street infrastructure construction" fill className="object-cover opacity-25" sizes="100vw" /><div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(17,26,24,.96),rgba(21,59,51,.82))]" /><div className="relative mx-auto flex max-w-7xl flex-col gap-8 px-5 py-14 sm:px-8 md:flex-row md:items-end md:justify-between lg:px-12 lg:py-20"><div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#d9a441]">Let’s build what’s next</p><h2 className="mt-5 font-prisma text-4xl uppercase leading-[.9] sm:text-5xl lg:text-6xl">A reliable construction partner starts with a conversation.</h2></div><Link href="/contact" className="inline-flex shrink-0 items-center justify-center gap-3 bg-[#d9a441] px-6 py-4 text-sm font-bold uppercase tracking-[.12em] text-[#111a18] transition duration-200 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9a441]">Submit an inquiry <ArrowRight size={17} /></Link></div></section>
+    <section className="relative border-b border-white/15"><Image src="/assets/images/GeneralPhotos/excavation.jpg" alt="Excavation work underway" fill className="object-cover opacity-20" sizes="100vw" /><div className="absolute inset-0 bg-[#111a18]/85" /><div className="relative mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1.15fr] lg:gap-10 lg:px-12 lg:py-24"><div><Link href="/" aria-label="DeBorn Construction home" className="block w-48"><Image src="/assets/images/logo-horizontal.svg" alt="DeBorn Construction" width={350} height={60} className="h-auto w-full brightness-0 invert" /></Link><p className="mt-9 font-prisma text-3xl uppercase leading-none text-[#d9a441]">Building Infrastructure Since 2002</p><p className="mt-5 max-w-sm leading-relaxed text-white/65">Heavy civil construction for the public infrastructure and community spaces that keep the Mid-Atlantic moving.</p></div><nav aria-label="Service navigation"><p className="text-xs font-bold uppercase tracking-[.18em] text-[#d9a441]">Capabilities</p><ul className="mt-6 space-y-4">{serviceLinks.map((item) => <li key={item}><FooterLink href="/services">{item}</FooterLink></li>)}</ul></nav><nav aria-label="Company navigation"><p className="text-xs font-bold uppercase tracking-[.18em] text-[#d9a441]">Company</p><ul className="mt-6 space-y-4">{companyLinks.map(([item, href]) => <li key={href}><FooterLink href={href}>{item}</FooterLink></li>)}</ul></nav><div><p className="text-xs font-bold uppercase tracking-[.18em] text-[#d9a441]">Contact</p><ul className="mt-6 space-y-5 text-sm text-white/75"><li className="flex gap-3"><MapPin className="mt-0.5 shrink-0 text-[#d9a441]" size={17} /><span>3743 Wertz Dr<br />Woodbridge, VA 22193</span></li><li><a href="tel:+17032987642" className="flex items-center gap-3 transition duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9a441]"><Phone className="shrink-0 text-[#d9a441]" size={16} />(703) 298-7642</a></li><li><a href="mailto:deborah@debornconstruction.com" className="flex items-center gap-3 break-all transition duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9a441]"><Mail className="shrink-0 text-[#d9a441]" size={16} />deborah@debornconstruction.com</a></li></ul><Link href="/contact" className="mt-8 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.13em] text-[#d9a441] transition duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9a441]">Request a bid review <ArrowRight size={15} /></Link></div></div></section>
+    <section className="border-b border-white/15 bg-[#0d1513]"><div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-white/10 px-5 sm:px-8 md:grid-cols-4 md:divide-y-0 lg:px-12">{trust.map((item) => <div key={item} className="flex items-center gap-3 py-6 text-xs font-bold uppercase tracking-[.1em] text-white/70 md:px-5 md:first:pl-0"><CheckCircle2 size={18} className="shrink-0 text-[#d9a441]" />{item}</div>)}</div></section><section className="bg-[#0a100e]"><div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 text-xs text-white/45 sm:px-8 sm:flex-row sm:items-center sm:justify-between lg:px-12"><p>© {new Date().getFullYear()} DeBorn Construction Inc. All rights reserved.</p><p className="font-bold uppercase tracking-[.13em] text-white/35">Virginia · Maryland · Washington, DC</p></div></section>
+  </footer>;
+}

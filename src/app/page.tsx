@@ -1,110 +1,44 @@
-import Cta from "@/components/Cta/Cta";
-import Hero from "@/components/Hero/Hero";
-import { GrValidate } from "react-icons/gr";
-import ImageSlide from "@/components/ImageSlide/ImageSlide";
-import Licenses from "@/components/Licences/Licenses";
+"use client";
 
-const tiles = [
-  {
-    name: "Projects Completed",
-    value: "260+",
-  },
-  {
-    name: "Satisfaction Rate",
-    value: "95%",
-  },
-  {
-    name: "Satisfied Clients",
-    value: "200+",
-  },
-  {
-    name: "Qualified Engineers",
-    value: "100+",
-  },
-];
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowRight, Award, CheckCircle2, ChevronRight, HardHat, MapPin, Phone, ShieldCheck, Tractor, UsersRound } from "lucide-react";
 
-const cards = [
-  {
-    name: "Construction Management",
-    value:
-      "Premium General Contractor for total site development, experienced in federal, state and county contracting as well as private commercial projects.",
-    icon: <GrValidate color="#3C6E71" />,
-    color: "bg-black-alt",
-    whiteText: true,
-  },
-  {
-    name: "Demolition",
-    value:
-      "Our projects begin with demolition of areas in need of improvement and replacement. The demolished materials are responsibly recycled.",
-    icon: <GrValidate color="#3C6E71" />,
-    color: "bg-blue-light",
-    whiteText: false,
-  },
-  {
-    name: "Erosion and Sediment Control",
-    value:
-      "Expert and experienced in responsible land disturbance, stormwater management and bioretention construction.",
-    icon: <GrValidate color="#3C6E71" />,
-    color: "bg-black-alt",
-    whiteText: true,
-  },
-  {
-    name: "Excavation & Grading",
-    value:
-      "Excavation and grading for site development, utilities, concrete walkways and asphalt paving, specialty surfacing, lighting and other site amenities.",
-    icon: <GrValidate color="#3C6E71" />,
-    color: "bg-green-alt",
-    whiteText: true,
-  },
-  {
-    name: "Underground Utilities: Water, Sewer & Storm",
-    value:
-      "Water, sewer and storm utility construction and bioretention construction. Water line installation and plumbing for drinking and water fountains and other site features.",
-    icon: <GrValidate color="#3C6E71" />,
-    color: "bg-green-light",
-    whiteText: false,
-  },
-  {
-    name: "Municipal Street Improvements",
-    value:
-      "Infrastructure such as new water line and storm sewer replacement and improvement, asphalt paving, concrete sidewalks, signage, ADA improvements and lighting.",
-    icon: <GrValidate color="#3C6E71" />,
-    color: "bg-blue-light",
-    whiteText: false,
-  },
-  {
-    name: "Park & Playground Development",
-    value:
-      "Building parks and playgrounds for communities to enjoy for generations, with fun play areas, poured in place rubber safety surfacing, seat walls, shade structures, picnic areas, fencing, drinking fountains, landscaping and other fine amenities.",
-    icon: <GrValidate color="#3C6E71" />,
-    color: "bg-green-alt",
-    whiteText: true,
-  },
+const stats = [["20+", "years building public infrastructure"], ["260+", "completed projects across the region"], ["Class A", "Virginia licensed contractor"], ["100%", "commitment to jobsite safety"]];
+const markets = ["Municipal", "County", "State", "Federal", "Education", "Parks & Recreation"];
+const capabilities = [
+  { title: "Site development", text: "From clearing and earthwork through final restoration, we control the critical path.", icon: Tractor },
+  { title: "Utilities & stormwater", text: "Water, sewer, storm and bioretention systems installed for long-term performance.", icon: HardHat },
+  { title: "Roadway & concrete", text: "Complete streets, ADA improvements, curb, sidewalk, paving and site concrete.", icon: ArrowRight },
+  { title: "Parks & civic spaces", text: "Resilient public places that bring communities together for generations.", icon: UsersRound },
 ];
+const projects = [
+  { title: "Harbor Drive Wellness Park", location: "Prince William County, VA", image: "/assets/images/HarborDriveWellnessPark/HarborDriveWellnessPark.jpg", tags: "Parks · Site Development" },
+  { title: "NVCC Manassas Battleview", location: "Manassas, VA", image: "/assets/images/NVCCManassasBattleview/Bridge 2.jpg", tags: "Stormwater · Concrete" },
+  { title: "Eugene Simpson Stadium Park", location: "Alexandria, VA", image: "/assets/images/SimpsonParkPlayground/Simpson Park.jpg", tags: "Public Space · Utilities" },
+];
+const rise = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0 } };
 
 export default function Home() {
-  return (
-    <div className="pb-10">
-      <Hero />
-      <Cta
-        title="About Us"
-        content="Providing construction services in Virginia, Maryland and Washington with pride since 2002 from our location in Prince William County, DeBorn has been a leading force in the construction industry as a Class A Licensed Heavy Highway & General Build contractor."
-      />
-      <ImageSlide
-        title="​​Harbor Drive Wellness Park"
-        description="This beautiful Prince William County park has a colorful playground, two adult fitness areas, a walking and bike trail and lawn and landscape enhancements. It has become a central area for neighbors to enjoy what was once an old abandoned commuter lot. This park playground is a forerunner in inclusive play and fitness equipment. It features a central lawn area where people meet to play ball, have yoga classes, picnic and enjoy other activities.The park even has a bicycle repair station to encourage fitness."
-        bgImage="bg-image-project"
-      />
-      <Cta
-        title="Services"
-        content="At DeBorn Construction, our commitment to excellence, unparalleled expertise, and unwavering dedication set us apart. Here's why you should choose us:"
-        cards={cards}
-      />
-      <ImageSlide
-        title="EUGENE SIMPSON STADIUM PARK"
-        description="Simpson Park playground in the Alexandria Del Ray neighborhood features natural wood parkour play equipment and unique play structures created by artists May and Watkins, walkways that connect to gardens and stadium ball fields, new extensive storm drainage system under concrete pervious pavers and in the playground area. The front gate into the playground is colorful and connects to concrete columns and seat walls."
-        bgImage="bg-image-project-one"
-      />
-    </div>
-  );
+  return <div className="overflow-hidden bg-[#f4f2ed] text-[#17221f]">
+    <section className="relative flex min-h-[760px] items-end overflow-hidden bg-[#111a18] pt-20">
+      <Image src="/assets/images/GeneralPhotos/equipmentBulldozer.jpg" alt="Heavy equipment working on a DeBorn civil construction site" fill priority className="object-cover object-center opacity-55" sizes="100vw" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,17,15,.94)_0%,rgba(10,17,15,.72)_42%,rgba(10,17,15,.18)_100%)]" /><div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#111a18] to-transparent" />
+      <motion.div initial="hidden" animate="show" transition={{ staggerChildren: 0.12 }} className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-20 pt-28 sm:px-8 lg:px-12 lg:pb-28">
+        <motion.p variants={rise} className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[.23em] text-[#d9a441]"><span className="h-px w-9 bg-[#d9a441]" /> Heavy civil construction · Mid-Atlantic</motion.p>
+        <motion.h1 variants={rise} className="max-w-5xl font-prisma text-5xl uppercase leading-[.9] tracking-[-.04em] text-white sm:text-7xl lg:text-[112px]">Built for the work that moves communities forward.</motion.h1>
+        <motion.p variants={rise} className="mt-7 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">DeBorn delivers disciplined site development, utilities and public-space construction for agencies and owners who cannot afford uncertainty.</motion.p>
+        <motion.div variants={rise} className="mt-10 flex flex-col gap-3 sm:flex-row"><Link href="/contact" className="inline-flex items-center justify-center gap-3 bg-[#d9a441] px-6 py-4 text-sm font-bold uppercase tracking-[.12em] text-[#111a18] transition hover:bg-white">Discuss a project <ArrowRight size={17} /></Link><Link href="/projects" className="inline-flex items-center justify-center gap-3 border border-white/40 px-6 py-4 text-sm font-bold uppercase tracking-[.12em] text-white transition hover:border-white hover:bg-white/10">View our work <ChevronRight size={17} /></Link></motion.div>
+      </motion.div><div className="absolute bottom-7 right-5 z-10 hidden items-center gap-3 text-xs font-semibold uppercase tracking-[.17em] text-white/70 md:flex lg:right-12"><span className="h-10 w-px bg-[#d9a441]" /> Virginia · Maryland · DC</div>
+    </section>
+    <section className="border-y border-[#d9d6ce] bg-[#eeece6]"><div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-[#d9d6ce] px-5 sm:px-8 md:grid-cols-4 md:divide-y-0 lg:px-12">{stats.map(([value, label]) => <div key={label} className="py-8 pr-4 md:px-7 md:first:pl-0"><p className="font-prisma text-4xl text-[#153b33] sm:text-5xl">{value}</p><p className="mt-2 max-w-32 text-xs font-semibold uppercase leading-relaxed tracking-[.1em] text-[#5d6863]">{label}</p></div>)}</div></section>
+    <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:px-12 lg:py-32"><div><p className="eyebrow">Markets served</p><h2 className="section-title mt-5">Trusted where public work matters most.</h2></div><div className="grid grid-cols-2 gap-px bg-[#d4d1c9] sm:grid-cols-3">{markets.map((market, i) => <div key={market} className="group bg-[#f4f2ed] p-6 transition hover:bg-[#153b33]"><span className="text-xs font-bold text-[#d9a441]">0{i + 1}</span><p className="mt-9 text-lg font-bold text-[#1c2925] transition group-hover:text-white">{market}</p></div>)}</div></section>
+    <section className="bg-[#153b33] py-20 text-white lg:py-32"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"><div className="max-w-3xl"><p className="eyebrow text-[#d9a441]">What we build</p><h2 className="section-title mt-5 text-white">The systems beneath every great community.</h2></div><div className="mt-14 grid gap-px bg-white/15 md:grid-cols-2">{capabilities.map(({ title, text, icon: Icon }, i) => <motion.article initial="hidden" whileInView="show" viewport={{ once: true, amount: .2 }} variants={rise} transition={{ delay: i * .08 }} key={title} className="group bg-[#153b33] p-8 transition hover:bg-[#1c4a40] sm:p-10"><Icon className="text-[#d9a441]" size={27} strokeWidth={1.6} /><p className="mt-12 text-xs font-bold uppercase tracking-[.16em] text-white/45">0{i + 1}</p><h3 className="mt-3 font-prisma text-3xl uppercase">{title}</h3><p className="mt-4 max-w-md leading-relaxed text-white/65">{text}</p></motion.article>)}</div><Link href="/services" className="mt-10 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[.12em] text-[#d9a441] hover:text-white">Explore capabilities <ArrowRight size={16} /></Link></div></section>
+    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-32"><div className="flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="eyebrow">Selected work</p><h2 className="section-title mt-5">Evidence in the field.</h2></div><Link href="/projects" className="link-arrow">All projects <ArrowRight size={16} /></Link></div><div className="mt-12 grid gap-5 lg:grid-cols-3">{projects.map((project, index) => <motion.article initial="hidden" whileInView="show" viewport={{ once: true }} variants={rise} transition={{ delay: index * .1 }} key={project.title} className="group overflow-hidden bg-white"><div className="relative aspect-[4/3] overflow-hidden"><Image src={project.image} alt={project.title} fill className="object-cover transition duration-700 group-hover:scale-105" sizes="(max-width: 1024px) 100vw, 33vw" /><div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" /><p className="absolute bottom-5 left-5 text-xs font-bold uppercase tracking-[.1em] text-white">{project.tags}</p></div><div className="p-6"><p className="flex items-center gap-1.5 text-sm text-[#68716c]"><MapPin size={15} className="text-[#d9a441]" />{project.location}</p><h3 className="mt-4 font-prisma text-3xl uppercase text-[#153b33]">{project.title}</h3><Link href="/projects" className="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[.1em] text-[#153b33]">Project details <ArrowRight size={15} /></Link></div></motion.article>)}</div></section>
+    <section className="bg-[#d9a441] py-20"><div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:px-12"><div><p className="eyebrow text-[#153b33]">The DeBorn difference</p><h2 className="section-title mt-5 text-[#153b33]">Clear plans. Accountable people. Built-in follow-through.</h2></div><div className="space-y-7">{[["Public-sector fluency", "We understand agency coordination, inspection requirements and procurement expectations."], ["Self-perform capability", "Experienced field teams keep quality, schedule and site safety close to the work."], ["Straight communication", "Proactive reporting gives owners a clear view of progress, constraints and next steps."]].map(([title, copy]) => <div key={title} className="border-b border-[#153b33]/25 pb-6"><h3 className="flex items-center gap-3 text-lg font-bold text-[#153b33]"><CheckCircle2 size={20} />{title}</h3><p className="mt-3 max-w-xl leading-relaxed text-[#153b33]/75">{copy}</p></div>)}</div></div></section>
+    <section className="mx-auto grid max-w-7xl gap-8 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-32"><div className="relative min-h-[420px] overflow-hidden"><Image src="/assets/images/GeneralPhotos/erosion.jpg" alt="Erosion and sediment control construction work" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" /></div><div className="flex flex-col justify-center bg-[#e7e4dc] p-8 sm:p-12"><ShieldCheck className="text-[#d9a441]" size={34} /><p className="eyebrow mt-8">Safety & compliance</p><h2 className="section-title mt-5">Safety is a project deliverable.</h2><p className="mt-6 max-w-lg leading-relaxed text-[#52605a]">Every project is planned around trained teams, site-specific controls and documentation that supports safe, compliant execution from notice to proceed through closeout.</p><Link href="/about-us" className="link-arrow mt-8">Our standards <ArrowRight size={16} /></Link></div></section>
+    <section className="bg-[#111a18] py-20 text-white"><div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:px-12"><div><p className="eyebrow text-[#d9a441]">Owner perspective</p><blockquote className="mt-7 font-prisma text-4xl uppercase leading-tight sm:text-5xl">“A partner that understands the detail, the schedule and the responsibility that comes with public work.”</blockquote><p className="mt-8 text-sm font-bold uppercase tracking-[.14em] text-white/55">— Public-sector project partner</p></div><div className="border-l border-white/15 pl-7"><Award className="text-[#d9a441]" size={30} /><h3 className="mt-8 font-prisma text-3xl uppercase">Built to earn the next invitation.</h3><p className="mt-4 leading-relaxed text-white/65">Our work is measured by durable infrastructure, predictable delivery and relationships that extend well beyond the ribbon cutting.</p></div></div></section>
+    <section className="mx-auto grid max-w-7xl gap-8 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-32"><div className="bg-[#153b33] p-8 text-white sm:p-12"><p className="eyebrow text-[#d9a441]">Build your career</p><h2 className="section-title mt-5 text-white">Bring your craft to work that lasts.</h2><p className="mt-5 leading-relaxed text-white/65">We are always interested in capable people who take pride in doing the hard work well.</p><a href="mailto:deborah@debornconstruction.com?subject=Career%20Inquiry" className="mt-8 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[.1em] text-[#d9a441]">Explore opportunities <ArrowRight size={16} /></a></div><div className="bg-[#e7e4dc] p-8 sm:p-12"><p className="eyebrow">Start a conversation</p><h2 className="section-title mt-5">Planning a public works project?</h2><p className="mt-5 max-w-md leading-relaxed text-[#52605a]">Tell us what is ahead. We will connect you with the right person for your scope, location and procurement timeline.</p><div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link href="/contact" className="inline-flex items-center justify-center gap-2 bg-[#153b33] px-5 py-4 text-sm font-bold uppercase tracking-[.1em] text-white hover:bg-[#111a18]">Request a consultation <ArrowRight size={16} /></Link><a href="tel:+17032987642" className="inline-flex items-center justify-center gap-2 border border-[#153b33]/30 px-5 py-4 text-sm font-bold uppercase tracking-[.1em] text-[#153b33]"><Phone size={16} />(703) 298-7642</a></div></div></section>
+  </div>;
 }

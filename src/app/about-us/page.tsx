@@ -1,52 +1,47 @@
-import Cta from "@/components/Cta/Cta";
-import HeroAlt from "@/components/HeroAlt/HeroAlt";
-import Licenses from "@/components/Licences/Licenses";
-import React from "react";
+"use client";
 
-const licenses = [
-  {
-    url: "/assets/images/certification-logo.png",
-    alt: "Licences 1",
-  },
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { ArrowRight, CheckCircle2, MapPin, ShieldCheck, UsersRound } from "lucide-react";
+
+const timeline = [
+  ["2002", "Founded with a long view", "DeBorn begins with a commitment to dependable field execution and relationships that outlast a single project."],
+  ["2008", "Public work expands", "The team grows its experience delivering the civic improvements that communities rely on every day."],
+  ["2015", "Complex civil capability", "Expanded scope brings site development, utilities, stormwater and public-space construction under one accountable partner."],
+  ["2020", "Regional partnerships", "DeBorn continues serving public owners, education clients and commercial partners across the Mid-Atlantic."],
+  ["Today", "Built for what is next", "An experienced field team focused on safe delivery, practical coordination and infrastructure made to last."],
 ];
 
-const AboutUsPage: React.FC = () => {
-  return (
-    <>
-      <HeroAlt
-        title="About Us"
-        image="/assets/images/about_tito.webp"
-        subTitle='"Each project is completed in a timely and cost - effective manner by making sure safety, quality and efficiency is our priority every single day,"'
-        altText="Tito A. Munoz, President of DeBorn Construction Inc."
-        subTitleItalic={true}
-      />
-      <Cta
-        title="Class A Licensed Heavy Highway & General Build"
-        content="DeBorn has been a leading force in the construction industry as a Class A Licensed Heavy Highway & General Build contractor."
-        size="sm"
-      />
-      <section className="container mx-auto pb-10">
-        <ul className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center justify-center">
-          <li className="bg-[#3C6E71] rounded-lg p-2 text-white font-inter text-xl text-center">
-            VA Class A Licensed
-          </li>
-          <li className="bg-[#3C6E71] rounded-xl p-2 text-white font-inter text-xl text-center">
-            Commercial Building (CBC)
-          </li>
-          <li className="bg-[#3C6E71] rounded-xl p-2 text-white font-inter text-xl text-center">
-            Heavy Highway (H/H)
-          </li>
-          <li className="bg-[#3C6E71] rounded-xl p-2 text-white font-inter text-xl text-center">
-            Plumbing (PLB)
-          </li>
-          <li className="bg-[#3C6E71] rounded-xl p-2 text-white font-inter text-xl text-center">
-            Residential (RBC)
-          </li>
-        </ul>
-      </section>
-      <Licenses title="Experience You Can Trust" licenses={licenses} />
-    </>
-  );
-};
+const values = [
+  ["Integrity", "We communicate early, honor our commitments and take responsibility for the detail.", "/assets/images/HarborDriveWellnessPark/HarborDrive3.jpg"],
+  ["Safety", "Every task begins with preparation, trained people and respect for the public around the work.", "/assets/images/GeneralPhotos/erosion.jpg"],
+  ["Accountability", "Owners deserve a clear view of progress, constraints and the next decision.", "/assets/images/NVCCManassasBattleview/Battleview Building in progress.jpg"],
+  ["Craftsmanship", "We bring care to the finish work as well as the infrastructure nobody sees after closeout.", "/assets/images/NVCCManassasBattleview/Concrete Storm Flume- battleview.jpg"],
+  ["Community", "Our projects create safer, more useful spaces for the people who use them every day.", "/assets/images/SimpsonParkPlayground/Simpson Park 1.jpg"],
+];
 
-export default AboutUsPage;
+export default function AboutUsPage() {
+  const [milestone, setMilestone] = useState(0);
+  const [area, setArea] = useState("Virginia");
+  const areas: Record<string, string> = { Virginia: "The foundation of our work, with public-space, educational and municipal projects across Northern Virginia.", Maryland: "A growing Mid-Atlantic presence, delivering the same field discipline and owner focus.", "Washington, D.C.": "Regional capacity for civic, commercial and infrastructure partners in the District." };
+  return <div className="bg-[#f4f2ed] text-[#17221f]">
+    <section className="relative flex min-h-screen items-end overflow-hidden bg-[#111a18] pt-20"><Image src="/assets/images/about_tito.webp" alt="Tito A. Munoz, President of DeBorn Construction" fill priority className="object-cover object-[62%_center] opacity-75" sizes="100vw" /><div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(9,15,13,.92),rgba(9,15,13,.55),rgba(9,15,13,.15))]" /><div className="relative mx-auto w-full max-w-7xl px-5 pb-20 sm:px-8 lg:px-12 lg:pb-28"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#d9a441]">The people behind the work</p><h1 className="display-heading mt-6 max-w-4xl text-5xl uppercase leading-[.9] tracking-[-.04em] text-white sm:text-7xl lg:text-8xl">Building More Than Infrastructure</h1><p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/75 sm:text-xl">For over 20 years, DeBorn Construction has helped communities grow through reliable infrastructure and trusted partnerships.</p></div></section>
+
+    <section className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:px-12 lg:py-32"><div className="relative min-h-[460px] overflow-hidden bg-[#153b33]"><Image src="/assets/images/about_tito.webp" alt="Tito A. Munoz" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 45vw" /></div><div className="flex flex-col justify-center"><p className="eyebrow">A founder’s perspective</p><h2 className="section-title mt-5">The work is personal because the communities are.</h2><p className="mt-7 max-w-xl text-lg leading-relaxed text-[#515d57]">DeBorn was founded on a simple belief: public and private owners deserve a construction partner that brings the same care to the plan, the people and the final handoff.</p><blockquote className="my-8 border-l-2 border-[#d9a441] pl-6 text-2xl font-semibold leading-snug text-[#153b33]">“Safety, quality and efficiency are priorities on every project—not slogans after the work is done.”</blockquote><p className="max-w-xl leading-relaxed text-[#5d6863]">That principle still guides the long-term vision: build capable teams, be direct with owners and leave behind infrastructure communities can count on.</p><p className="mt-7 text-xs font-bold uppercase tracking-[.15em] text-[#153b33]">Tito A. Munoz · President</p></div></section>
+
+    <section className="bg-[#153b33] py-20 text-white lg:py-32"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"><div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#d9a441]">Our story in motion</p><h2 className="mt-5 text-4xl font-bold uppercase leading-[.94] tracking-[-.04em] sm:text-5xl">A history of growing responsibility.</h2></div><div className="mt-14 grid gap-8 lg:grid-cols-[.8fr_1.2fr]"><div className="flex gap-2 overflow-x-auto pb-3 lg:flex-col">{timeline.map(([year, title], index) => <button onClick={() => setMilestone(index)} key={year} className={`min-w-[145px] border-l-2 px-5 py-4 text-left transition lg:min-w-0 ${milestone === index ? "border-[#d9a441] bg-white/10" : "border-white/15 hover:border-white/50"}`}><span className="text-xs font-bold text-[#d9a441]">{year}</span><span className="mt-1 block text-sm font-bold uppercase">{title}</span></button>)}</div><div className="flex min-h-[340px] flex-col justify-end border border-white/15 bg-[radial-gradient(ellipse_at_75%_25%,#28584d_0%,#153b33_55%)] p-8 sm:p-12"><p className="font-prisma text-6xl text-[#d9a441]">{timeline[milestone][0]}</p><h3 className="mt-5 text-3xl font-bold uppercase tracking-[-.035em]">{timeline[milestone][1]}</h3><p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">{timeline[milestone][2]}</p></div></div></div></section>
+
+    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-32"><div className="max-w-3xl"><p className="eyebrow">How we show up</p><h2 className="section-title mt-5">Values made visible in the field.</h2></div><div className="mt-14 grid gap-5 md:grid-cols-2">{values.map(([title, description, image], index) => <article key={title} className={`group relative min-h-[360px] overflow-hidden ${index === 0 ? "md:col-span-2 md:min-h-[460px]" : ""}`}><Image src={image} alt={title} fill className="object-cover transition duration-700 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 50vw" /><div className="absolute inset-0 bg-gradient-to-t from-[#111a18]/95 via-[#111a18]/30 to-transparent" /><div className="absolute inset-x-0 bottom-0 p-7 sm:p-9"><p className="text-xs font-bold uppercase tracking-[.16em] text-[#d9a441]">0{index + 1}</p><h3 className="mt-3 text-3xl font-bold uppercase tracking-[-.035em] text-white">{title}</h3><p className="mt-3 max-w-lg leading-relaxed text-white/75">{description}</p></div></article>)}</div></section>
+
+    <section className="bg-[#e7e4dc] py-20 lg:py-32"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="eyebrow">Leadership</p><h2 className="section-title mt-5">Experienced leadership. Present in the work.</h2></div><p className="max-w-sm text-sm leading-relaxed text-[#5d6863]">DeBorn is built around hands-on leadership and field teams with practical public-work expertise.</p></div><div className="mt-14 grid gap-5 lg:grid-cols-[1.05fr_.95fr]"><div className="relative min-h-[540px] overflow-hidden"><Image src="/assets/images/about_tito.webp" alt="Tito A. Munoz, President" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 55vw" /></div><div className="flex flex-col justify-end bg-[#153b33] p-8 text-white sm:p-12"><UsersRound className="text-[#d9a441]" size={30} /><p className="mt-12 text-xs font-bold uppercase tracking-[.16em] text-[#d9a441]">President · DeBorn Construction</p><h3 className="mt-4 text-4xl font-bold uppercase tracking-[-.04em]">Tito A. Munoz</h3><p className="mt-6 max-w-lg leading-relaxed text-white/70">Tito leads DeBorn with a focus on dependable partnerships, quality field execution and the disciplined delivery of complex heavy civil work.</p><div className="mt-8 grid grid-cols-2 gap-6 border-t border-white/15 pt-7"><div><p className="text-xs font-bold uppercase tracking-[.12em] text-white/45">Experience</p><p className="mt-2 font-semibold">20+ years</p></div><div><p className="text-xs font-bold uppercase tracking-[.12em] text-white/45">Expertise</p><p className="mt-2 font-semibold">Heavy civil · public work</p></div></div></div></div></div></section>
+
+    <section className="bg-[#111a18] py-20 text-white lg:py-28"><div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-2 lg:px-12"><div className="relative min-h-[410px] overflow-hidden"><Image src="/assets/images/GeneralPhotos/erosion.jpg" alt="Field quality and safety controls" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" /></div><div className="flex flex-col justify-center p-3 sm:p-10"><ShieldCheck className="text-[#d9a441]" size={35} /><p className="mt-8 text-xs font-bold uppercase tracking-[.2em] text-[#d9a441]">Safety culture</p><h2 className="mt-5 text-4xl font-bold uppercase leading-[.94] tracking-[-.04em] sm:text-5xl">Safety Is How We Work</h2><p className="mt-6 max-w-lg leading-relaxed text-white/70">Training, compliance, documented field procedures and quality assurance are integrated into how every site is planned, led and inspected.</p><ul className="mt-7 space-y-3">{["Prepared crews and task planning", "Site-specific controls and compliance", "Quality checkpoints and closeout documentation"].map((item) => <li key={item} className="flex gap-3 text-sm font-semibold text-white/80"><CheckCircle2 size={17} className="shrink-0 text-[#d9a441]" />{item}</li>)}</ul></div></div></section>
+
+    <section className="py-20 lg:py-32"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"><div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]"><div><p className="eyebrow">Service area</p><h2 className="section-title mt-5">Connected across the Mid-Atlantic.</h2><p className="mt-6 max-w-sm leading-relaxed text-[#5d6863]">Select a service area to explore the regional focus behind our project work.</p><div className="mt-7 flex flex-wrap gap-2">{Object.keys(areas).map((item) => <button onClick={() => setArea(item)} key={item} className={`border px-4 py-3 text-xs font-bold uppercase tracking-[.11em] ${area === item ? "border-[#153b33] bg-[#153b33] text-white" : "border-[#153b33]/25 text-[#153b33]"}`}>{item}</button>)}</div><p className="mt-6 border-l-2 border-[#d9a441] pl-5 leading-relaxed text-[#52605a]">{areas[area]}</p></div><div className="relative min-h-[420px] overflow-hidden bg-[radial-gradient(ellipse_at_center,_#d9a441_0%,_#e7e4dc_35%,_#cbc6ba_100%)]"><div className="absolute inset-[10%] opacity-40 [background-image:linear-gradient(rgba(21,59,51,.18)_1px,transparent_1px),linear-gradient(90deg,rgba(21,59,51,.18)_1px,transparent_1px)] [background-size:45px_45px]" />{[["Virginia", "55%", "63%", "18"], ["Maryland", "39%", "30%", "6"], ["Washington, D.C.", "69%", "48%", "4"]].map(([name, left, top, count]) => <button key={name} onClick={() => setArea(name)} style={{ left, top }} className={`absolute flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-4 border-[#f4f2ed] text-xs font-bold transition ${area === name ? "scale-125 bg-[#153b33] text-white" : "bg-[#d9a441] text-[#153b33]"}`}><MapPin size={14} /><span>{count}</span></button>)}</div></div></div></section>
+
+    <section className="bg-[#e7e4dc] py-20"><div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:px-12"><div><p className="eyebrow">Careers at DeBorn</p><h2 className="section-title mt-5">Build a career that leaves a mark.</h2><p className="mt-6 max-w-lg leading-relaxed text-[#5d6863]">We create room for people who value craft, communication and a safer, better way to build. Bring your experience—or grow it—with a team that takes the work seriously.</p></div><div className="grid gap-px bg-[#cac5ba] sm:grid-cols-2">{[["Culture", "A field-first team that respects good work."], ["Growth", "Meaningful projects and hands-on learning."], ["Openings", "Field, superintendent and project talent."], ["Benefits", "A stable team built for long-term careers."]].map(([title, copy]) => <div key={title} className="bg-[#e7e4dc] p-7"><p className="text-lg font-bold uppercase tracking-[-.025em] text-[#153b33]">{title}</p><p className="mt-3 text-sm leading-relaxed text-[#5d6863]">{copy}</p></div>)}</div></div></section>
+
+    <section className="bg-[#111a18] py-20 text-white lg:py-28"><div className="mx-auto max-w-7xl px-5 text-center sm:px-8 lg:px-12"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#d9a441]">The next chapter</p><h2 className="mt-5 text-4xl font-bold uppercase leading-[.94] tracking-[-.04em] sm:text-5xl lg:text-6xl">Built On Relationships. Focused On The Future.</h2><Link href="/contact" className="mt-9 inline-flex items-center gap-3 bg-[#d9a441] px-6 py-4 text-sm font-bold uppercase tracking-[.12em] text-[#111a18] hover:bg-white">Let&apos;s Build Together <ArrowRight size={17} /></Link></div></section>
+  </div>;
+}

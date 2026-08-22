@@ -1,118 +1,41 @@
-import React from "react";
-import HeroAlt from "@/components/HeroAlt/HeroAlt";
-import SideCard from "@/components/SideCard/SideCard";
-import Tooltip from "@/components/Tooltip/Tooltip";
+"use client";
 
-const ProjectsPage: React.FC = () => {
-  const projects = [
-    {
-      id: "1",
-      firstImage: false,
-      name: "Harbor Drive Wellness Park",
-      description:
-        "This beautiful Prince William County park has a colorful playground, two adult fitness areas, a walking and bike trail and lawn and landscape enhancements with a new parking lot. It has become a central area for neighbors to enjoy what was once an old abandoned commuter lot. This playground is a forerunner in inclusive play and fitness equipment. It features a central lawn area where people meet to play ball, have yoga classes, picnic and enjoy other activities. The park even has a bicycle repair station to encourage fitness.",
-      imageProject: "/assets/images/HarborDriveWellnessPark/HarborDrive5.jpg",
-      gallery: [
-        "/assets/images/HarborDriveWellnessPark/FitnessArea.jpg",
-        "/assets/images/HarborDriveWellnessPark/HarborDrive.jpg",
-        "/assets/images/HarborDriveWellnessPark/HarborDrive2.jpg",
-        "/assets/images/HarborDriveWellnessPark/HarborDrive3.jpg",
-        "/assets/images/HarborDriveWellnessPark/HarborDrive4.jpg",
-        "/assets/images/HarborDriveWellnessPark/HarborDrive5.jpg",
-        "/assets/images/HarborDriveWellnessPark/HarborDriveWellnessPark.jpg",
-      ],
-    },
-    {
-      id: "2",
-      firstImage: true,
-      name: "NVCC Manassas Battleview Building Site Improvements",
-      description:
-        "Site upgrades included stormwater improvements with pipe, structures, trench drains and a landscaped bioretention area, new asphalt parking lot with signage and marking, concrete sidewalks, concrete pedestrian bridge with electric ice melt system, concrete steps, hand railings and concrete islands with landscaping. All work was efficiently and safely performed while students and faculty were in school session using the building.",
-      imageProject:
-        "/assets/images/NVCCManassasBattleview/Battleview Building Bioretention Area.jpg",
-      gallery: [
-        "/assets/images/NVCCManassasBattleview/battleview Bldg Bridge.jpg",
-        "/assets/images/NVCCManassasBattleview/Battleview Building -Biorention.jpg",
-        "/assets/images/NVCCManassasBattleview/Battleview Building Bioretention Area.jpg",
-        "/assets/images/NVCCManassasBattleview/Battleview Building Concrete.jpg",
-        "/assets/images/NVCCManassasBattleview/Battleview Building in progress.jpg",
-        "/assets/images/NVCCManassasBattleview/Bridge 2.jpg",
-        "/assets/images/NVCCManassasBattleview/Concrete Storm Flume- battleview.jpg",
-        "/assets/images/NVCCManassasBattleview/Paving.jpg",
-        "/assets/images/NVCCManassasBattleview/Steps 2 and Railings Battleview Bldg.jpg",
-        "/assets/images/NVCCManassasBattleview/Steps 3 and Railings Battleview Bldg.jpg",
-        "/assets/images/NVCCManassasBattleview/Steps battleview.jpg",
-        "/assets/images/NVCCManassasBattleview/Walkway and new paved parking lot- Battleview.jpg",
-      ],
-    },
-    {
-      id: "3",
-      firstImage: false,
-      name: "Simpson Park Playground",
-      description:
-        "Simpson Park playground in the Alexandria Del Ray neighborhood features natural wood parkour play equipment and unique play structures created by artists May and Watkins, walkways that connect to gardens and stadium ball fields, new extensive storm drainage system under pervious concrete pavers and in the playground area. The front gate into the playground is colorful and connects to concrete columns and seat walls.",
-      imageProject: "/assets/images/SimpsonParkPlayground/Play Equipment.jpg",
-      gallery: [
-        "/assets/images/SimpsonParkPlayground/Play Equipment.jpg",
-        "/assets/images/SimpsonParkPlayground/Eugene Simpson Park Playground.jpg",
-        "/assets/images/SimpsonParkPlayground/Simpson Park 1.jpg",
-        "/assets/images/SimpsonParkPlayground/Simpson Park 2.jpg",
-        "/assets/images/SimpsonParkPlayground/Simpson Park in progress 2.jpg",
-        "/assets/images/SimpsonParkPlayground/Simpson Park in progress.jpg",
-        "/assets/images/SimpsonParkPlayground/Simpson Park.jpg",
-      ],
-    },
-  ];
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { ArrowDown, ArrowRight, CheckCircle2, MapPin, ShieldCheck } from "lucide-react";
 
-  const otherProjects = [
-    "Federal Aviation Administration, U.S. Department of Transportation",
-    "Bureau of Land Management, Department of the Interior",
-    "Fairfax County Park Authority",
-    "Prince William County Department of Parks, Recreation and Tourism",
-    "Northern Virginia Community College",
-    "City of Alexandria Recreation, Parks and Cultural Activities",
-    "Town of Warrenton",
-    "Town of Leesburg",
-    "Manassas City Public Schools",
-    "Alexandria City Public Schools",
-    "Frederick County Public Schools",
-  ];
+type Project = { id: string; name: string; location: string; client: string; type: string; summary: string; image: string; categories: string[]; map: { left: string; top: string }; gallery: string[] };
 
-  return (
-    <>
-      <HeroAlt
-        title="Projects"
-        image="/assets/images/project.jpg"
-        subTitle="Explore a few of our latest projects"
-      />
-      <section className="container mx-auto flex flex-col w-full py-10">
-        <h2 className="text-[40px] md:text-[60px] leading-[50px] md:leading-[80px] text-[#284B63] font-inter font-bold mb-6">
-          Some Of Our Projects
-        </h2>
-        {projects.map((project, index) => (
-          <Tooltip
-            text="Click here to see our galley!"
-            key={"project-card-" + index}
-          >
-            <SideCard project={project} />
-          </Tooltip>
-        ))}
-      </section>
-      <section className="container mx-auto flex flex-col w-full pt-10 pb-20">
-        <h4 className="text-[20px] md:text-[30px] leading-[40px] md:leading-[80px] text-[#284B63] font-inter font-bold mb-6 uppercase">
-          We have been honored to serve these clients
-        </h4>
-        {otherProjects.map((project, index) => (
-          <p
-            className="font-inter text-xl text-light-text"
-            key={"some-other-projects-" + index}
-          >
-            {project}
-          </p>
-        ))}
-      </section>
-    </>
-  );
-};
+const projects: Project[] = [
+  { id: "harbor", name: "Harbor Drive Wellness Park", location: "Prince William County, Virginia", client: "Prince William County", type: "Parks & Recreation · Site Development", summary: "An abandoned commuter lot became an inclusive wellness park with a playground, fitness areas, trails, parking, landscape and a new civic gathering place.", image: "/assets/images/HarborDriveWellnessPark/HarborDriveWellnessPark.jpg", categories: ["Municipal", "Parks & Recreation", "Infrastructure"], map: { left: "55%", top: "56%" }, gallery: ["/assets/images/HarborDriveWellnessPark/FitnessArea.jpg", "/assets/images/HarborDriveWellnessPark/HarborDrive2.jpg", "/assets/images/HarborDriveWellnessPark/PlayEquipment.jpg"] },
+  { id: "battleview", name: "NVCC Manassas Battleview", location: "Manassas, Virginia", client: "Northern Virginia Community College", type: "Utilities · Campus Infrastructure", summary: "Complex site improvements—stormwater, bioretention, paving, pedestrian bridge and concrete—delivered safely while the campus remained in session.", image: "/assets/images/NVCCManassasBattleview/Battleview Building Bioretention Area.jpg", categories: ["Utilities", "Infrastructure", "Commercial"], map: { left: "51%", top: "51%" }, gallery: ["/assets/images/NVCCManassasBattleview/Bridge 2.jpg", "/assets/images/NVCCManassasBattleview/Paving.jpg", "/assets/images/NVCCManassasBattleview/Concrete Storm Flume- battleview.jpg"] },
+  { id: "simpson", name: "Eugene Simpson Stadium Park", location: "Alexandria, Virginia", client: "City of Alexandria", type: "Parks & Recreation · Municipal", summary: "A connected playground and recreation environment with drainage, pervious paving, accessible walkways, gardens and custom community amenities.", image: "/assets/images/SimpsonParkPlayground/Simpson Park.jpg", categories: ["Municipal", "Parks & Recreation", "Infrastructure"], map: { left: "59%", top: "62%" }, gallery: ["/assets/images/SimpsonParkPlayground/Play Equipment.jpg", "/assets/images/SimpsonParkPlayground/Simpson Park 1.jpg", "/assets/images/SimpsonParkPlayground/Simpson Park in progress.jpg"] },
+];
 
-export default ProjectsPage;
+const categories = ["All work", "Municipal", "Utilities", "Parks & Recreation", "Commercial", "Infrastructure"];
+
+export default function ProjectsPage() {
+  const [category, setCategory] = useState("All work");
+  const [activeMap, setActiveMap] = useState<Project | null>(projects[0]);
+  const visibleProjects = category === "All work" ? projects : projects.filter((project) => project.categories.includes(category));
+  const gallery = visibleProjects.flatMap((project) => project.gallery.map((image, index) => ({ image, project: project.name, index })));
+
+  return <div className="bg-[#f4f2ed] text-[#17221f]">
+    <section className="relative flex min-h-screen items-end overflow-hidden bg-[#111a18] pt-20"><Image src="/assets/images/NVCCManassasBattleview/Bridge 2.jpg" alt="Completed bridge and infrastructure at NVCC Manassas Battleview" fill priority className="object-cover opacity-70" sizes="100vw" /><div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,14,12,.9),rgba(8,14,12,.38),rgba(8,14,12,.25))]" /><div className="relative mx-auto w-full max-w-7xl px-5 pb-20 sm:px-8 lg:px-12 lg:pb-28"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#d9a441]">Selected work · Mid-Atlantic</p><h1 className="display-heading mt-6 max-w-4xl text-5xl uppercase leading-[.9] tracking-[-.04em] text-white sm:text-7xl lg:text-8xl">Projects That Build Communities</h1><p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/75 sm:text-xl">For more than two decades, DeBorn Construction has delivered infrastructure projects that improve how communities live, move and connect.</p></div><div className="absolute bottom-7 right-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[.15em] text-white/70 lg:right-12"><span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/40"><ArrowDown size={15} className="animate-bounce" /></span> Scroll to explore</div></section>
+
+    <section className="bg-[#153b33] text-white"><div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-white/15 px-5 sm:px-8 md:grid-cols-4 md:divide-y-0 lg:px-12">{[["20+", "Years of Experience"], ["100+", "Projects Delivered"], ["3", "States Served"], ["Millions", "Invested In Infrastructure"]].map(([number, label]) => <div key={label} className="p-7 sm:p-9 md:px-8 md:first:pl-0"><p className="font-prisma text-4xl text-[#d9a441] sm:text-5xl">{number}</p><p className="mt-3 text-xs font-bold uppercase tracking-[.13em] text-white/60">{label}</p></div>)}</div></section>
+
+    <section className="py-20 lg:py-32"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"><div className="max-w-3xl"><p className="eyebrow">Featured case studies</p><h2 className="section-title mt-5">Work measured by what it makes possible.</h2></div><div className="mt-16 space-y-20 lg:space-y-32">{projects.map((project, index) => <article key={project.id} className={`grid items-center gap-8 lg:grid-cols-2 lg:gap-16 ${index % 2 ? "lg:[&>div:first-child]:order-2" : ""}`}><div className="relative aspect-[4/3] overflow-hidden"><Image src={project.image} alt={project.name} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" /><div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent" /></div><div className="py-2"><p className="text-xs font-bold uppercase tracking-[.17em] text-[#b67d1e]">{project.type}</p><h3 className="mt-5 text-4xl font-bold uppercase leading-[.94] tracking-[-.04em] text-[#153b33] sm:text-5xl">{project.name}</h3><dl className="mt-7 grid grid-cols-2 gap-y-5 border-y border-[#d5d0c7] py-6 text-sm"><div><dt className="text-xs font-bold uppercase tracking-[.13em] text-[#6a736e]">Location</dt><dd className="mt-1 font-semibold">{project.location}</dd></div><div><dt className="text-xs font-bold uppercase tracking-[.13em] text-[#6a736e]">Client</dt><dd className="mt-1 font-semibold">{project.client}</dd></div></dl><p className="mt-7 max-w-lg leading-relaxed text-[#5b655f]">{project.summary}</p><Link href={`/projects/${index + 1}`} className="mt-8 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[.12em] text-[#153b33] transition hover:text-[#b67d1e]">View project <ArrowRight size={16} /></Link></div></article>)}</div></div></section>
+
+    <section className="bg-[#e7e4dc] py-20 lg:py-28"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"><p className="eyebrow">Explore by experience</p><div className="mt-7 flex flex-wrap gap-2">{categories.map((item) => <button onClick={() => setCategory(item)} key={item} className={`border px-4 py-3 text-xs font-bold uppercase tracking-[.11em] transition ${category === item ? "border-[#153b33] bg-[#153b33] text-white" : "border-[#153b33]/25 text-[#153b33] hover:border-[#153b33]"}`}>{item}</button>)}</div><div className="mt-10 grid gap-px bg-[#cfcac0] md:grid-cols-3">{visibleProjects.map((project) => <div key={project.id} className="bg-[#e7e4dc] p-7"><p className="text-xs font-bold uppercase tracking-[.14em] text-[#b67d1e]">{project.type}</p><h3 className="mt-8 text-2xl font-bold uppercase tracking-[-.03em] text-[#153b33]">{project.name}</h3><p className="mt-3 text-sm leading-relaxed text-[#5d6863]">{project.location}</p></div>)}</div></div></section>
+
+    <section className="bg-[#111a18] py-20 text-white lg:py-32"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"><div className="grid gap-10 lg:grid-cols-[.7fr_1.3fr]"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#d9a441]">Regional delivery</p><h2 className="mt-5 text-4xl font-bold uppercase leading-[.94] tracking-[-.04em] sm:text-5xl">Infrastructure across the region.</h2><p className="mt-6 max-w-sm leading-relaxed text-white/65">Select a marker to see examples of our work in Virginia, Maryland and Washington, D.C.</p>{activeMap && <div className="mt-8 border-l-2 border-[#d9a441] pl-5"><p className="font-bold uppercase">{activeMap.name}</p><p className="mt-2 text-sm text-white/65">{activeMap.location}</p></div>}</div><div className="relative min-h-[390px] overflow-hidden border border-white/15 bg-[radial-gradient(ellipse_at_center,_#234f45_0%,_#111a18_67%)]"><div className="absolute inset-[12%] opacity-40 [background-image:linear-gradient(rgba(255,255,255,.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.1)_1px,transparent_1px)] [background-size:42px_42px]" /><span className="absolute left-[36%] top-[18%] text-xs font-bold uppercase tracking-[.18em] text-white/35">Maryland</span><span className="absolute left-[54%] top-[67%] text-xs font-bold uppercase tracking-[.18em] text-white/35">Virginia</span><span className="absolute left-[66%] top-[59%] text-[10px] font-bold uppercase tracking-[.15em] text-white/35">Washington, DC</span>{projects.map((project) => <button key={project.id} onClick={() => setActiveMap(project)} aria-label={`Show ${project.name}`} style={project.map} className={`absolute flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-[#111a18] bg-[#d9a441] transition hover:scale-125 ${activeMap?.id === project.id ? "scale-125 ring-4 ring-[#d9a441]/30" : ""}`}><MapPin size={13} className="text-[#153b33]" /></button>)}</div></div></div></section>
+
+    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-32"><div className="flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="eyebrow">In the field</p><h2 className="section-title mt-5">Details tell the story.</h2></div><p className="max-w-sm text-sm leading-relaxed text-[#66706a]">A visual record of infrastructure built for everyday use and long-term performance.</p></div><div className="mt-12 grid auto-rows-[180px] grid-cols-2 gap-4 md:grid-cols-4">{gallery.map(({ image, project, index }, itemIndex) => <figure key={`${image}-${itemIndex}`} className={`group relative overflow-hidden ${index === 0 ? "col-span-2 row-span-2" : index === 1 ? "row-span-2" : index === 2 ? "col-span-2" : ""}`}><Image src={image} alt={`${project} project detail`} fill className="object-cover transition duration-700 group-hover:scale-105" sizes="(max-width: 768px) 50vw, 25vw" /><figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent px-4 pb-4 pt-12 text-xs font-bold uppercase tracking-[.1em] text-white opacity-0 transition group-hover:opacity-100">{project}</figcaption></figure>)}</div></section>
+
+    <section className="bg-[#d9a441] py-20"><div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[.75fr_1.25fr] lg:px-12"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#153b33]">Client confidence</p><h2 className="mt-5 text-4xl font-bold uppercase leading-[.94] tracking-[-.04em] text-[#153b33] sm:text-5xl">Why clients choose DeBorn.</h2></div><div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">{[["Safety", "Prepared crews and site-specific controls protect people and public spaces."], ["Quality", "Experienced field leadership manages the detail behind a durable result."], ["Schedule performance", "Clear coordination keeps critical work moving and stakeholders informed."], ["Municipal experience", "We understand public procurement, inspections and community-facing delivery."]].map(([title, copy]) => <div key={title}><CheckCircle2 className="text-[#153b33]" size={21} /><h3 className="mt-4 text-lg font-bold uppercase text-[#153b33]">{title}</h3><p className="mt-2 leading-relaxed text-[#153b33]/75">{copy}</p></div>)}</div></div></section>
+
+    <section className="bg-[#111a18] py-20 text-white lg:py-28"><div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-12"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#d9a441]">Next project</p><h2 className="mt-5 max-w-3xl text-4xl font-bold uppercase leading-[.94] tracking-[-.04em] sm:text-5xl">Ready To Start Your Next Project?</h2></div><div className="flex flex-col gap-3 sm:flex-row"><Link href="/contact" className="inline-flex items-center justify-center gap-2 bg-[#d9a441] px-6 py-4 text-sm font-bold uppercase tracking-[.12em] text-[#111a18] hover:bg-white">Request a bid <ArrowRight size={16} /></Link><Link href="/contact" className="inline-flex items-center justify-center border border-white/30 px-6 py-4 text-sm font-bold uppercase tracking-[.12em] hover:border-white">Contact us</Link></div></div></section>
+  </div>;
+}
