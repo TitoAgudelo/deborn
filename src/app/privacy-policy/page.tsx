@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft, Mail, ShieldCheck } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "DeBorn Construction's privacy policy describing how we collect, use and protect website information.",
+};
+
+const sections = [
+  ["Information We Collect", "We may collect information you provide through our contact and Request a Bid forms, including your name, email address, phone number, company name and project information. We may also collect limited website usage and analytics data, such as device, browser and page-interaction information."],
+  ["How We Use Information", "We use information to respond to inquiries, prepare project estimates, evaluate potential project opportunities, communicate with you, improve website performance and support our customer service. With your permission where required, we may also use contact information for future marketing communications."],
+  ["Information Sharing", "We do not sell or rent personal information to third parties. We may share information with trusted service providers that help us operate the website, deliver email communications or analyze website performance, only as needed for those services or when required by law."],
+  ["Cookies And Analytics", "We may use cookies, analytics and performance-monitoring tools to understand website use, maintain site functionality and improve user experience. You may control cookies through your browser settings; disabling them may affect some website features."],
+  ["Data Security", "DeBorn Construction takes reasonable administrative, technical and organizational measures to protect information submitted through this website. No internet transmission or storage method is completely secure, so we cannot guarantee absolute security."],
+  ["Third-Party Services", "We may use third-party services such as Google Analytics for website analytics, Resend for email communications, Cloudflare for security and performance services, and Vercel for website hosting and deployment. These providers handle information according to their own privacy policies."],
+  ["External Links", "This website may link to external websites for your convenience. DeBorn Construction is not responsible for the privacy practices or content of those websites. Please review the privacy policy of any external site you visit."],
+  ["Policy Updates", "We may update this Privacy Policy from time to time to reflect changes in our practices, services or legal requirements. The updated version will be posted on this page with a revised effective date."],
+  ["Contact Information", "For questions about this Privacy Policy or our privacy practices, contact DeBorn Construction at deborah@debornconstruction.com or 3743 Wertz Dr, Woodbridge, VA 22193."],
+];
+
+export default function PrivacyPolicyPage() {
+  return <div className="bg-[#f4f2ed] text-[#17221f]">
+    <section className="bg-[#111a18] pt-36 text-white sm:pt-44"><div className="mx-auto max-w-5xl px-5 pb-20 sm:px-8 lg:px-12 lg:pb-24"><Link href="/" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-[#d9a441] transition hover:text-white"><ArrowLeft size={15} /> Back to home</Link><p className="mt-12 text-xs font-bold uppercase tracking-[.2em] text-[#d9a441]">DeBorn Construction</p><h1 className="display-heading mt-5 text-5xl uppercase leading-[.9] tracking-[-.04em] sm:text-7xl">Privacy Policy</h1><p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/70">How we responsibly collect, use and protect information from our website visitors, project partners and prospective clients.</p><p className="mt-10 text-xs font-bold uppercase tracking-[.13em] text-white/45">Effective August 23, 2026</p></div></section>
+    <section className="mx-auto grid max-w-5xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[.32fr_.68fr] lg:px-12 lg:py-24"><aside className="h-fit border-l-2 border-[#d9a441] pl-5"><ShieldCheck className="text-[#d9a441]" size={27} /><p className="mt-5 text-sm font-semibold leading-relaxed text-[#52605a]">DeBorn Construction is a Virginia-based Class A General Contractor. We use information thoughtfully to support project conversations and improve this website.</p></aside><div><p className="text-sm leading-relaxed text-[#52605a]">This Privacy Policy explains how DeBorn Construction Inc. (&ldquo;DeBorn,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo; or &ldquo;our&rdquo;) handles information collected through this website. By using the website or submitting information, you agree to this policy.</p><div className="mt-12 space-y-10">{sections.map(([title, content], index) => <section key={title} className="border-t border-[#d5d0c7] pt-7"><p className="text-xs font-bold uppercase tracking-[.15em] text-[#b67d1e]">0{index + 1}</p><h2 className="mt-3 text-2xl font-bold uppercase tracking-[-.03em] text-[#153b33]">{title}</h2><p className="mt-4 max-w-2xl leading-relaxed text-[#52605a]">{content}</p></section>)}</div><div className="mt-14 flex items-center gap-4 bg-[#e7e4dc] p-6"><Mail className="shrink-0 text-[#d9a441]" size={22} /><p className="text-sm leading-relaxed text-[#52605a]">Have a privacy question? <a className="font-bold text-[#153b33] underline decoration-[#d9a441] underline-offset-4" href="mailto:deborah@debornconstruction.com?subject=Privacy%20Inquiry">Email DeBorn Construction</a>.</p></div></div></section>
+  </div>;
+}

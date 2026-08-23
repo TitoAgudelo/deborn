@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
 
 const serviceLinks = ["Site Development", "Utilities & Stormwater", "Roadway & Concrete", "Erosion Control", "Parks & Civic Spaces"];
-const companyLinks = [["Home", "/"], ["About DeBorn", "/about-us"], ["Project Portfolio", "/projects"], ["Capabilities", "/services"], ["Contact", "/contact"]] as const;
+const companyLinks = [["Home", "/"], ["About DeBorn", "/about-us"], ["Project Portfolio", "/projects"], ["Capabilities", "/services"], ["Contact", "/contact"], ["Privacy Policy", "/privacy-policy"]] as const;
 const trust = ["Class A Contractor", "Bonded & Insured", "Municipal Experience", "Safety Focused"];
 const isActive = (pathname: string, href: string) => href === "/" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
